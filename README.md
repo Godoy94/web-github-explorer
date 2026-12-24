@@ -1,8 +1,10 @@
 # Explorador do GitHub 🔭
 
-[![CI](https://github.com/Godoy94/github-explorer/actions/workflows/ci.yml/badge.svg)](https://github.com/Godoy94/github-explorer/actions/workflows/ci.yml)
+[![CI](https://github.com/Godoy94/web-github-explorer/actions/workflows/ci.yml/badge.svg)](https://github.com/Godoy94/web-github-explorer/actions/workflows/ci.yml)
 
 Busca perfis do GitHub e lista os repositórios públicos de cada pessoa. Fiz o app **duas vezes**, uma em **Angular** e outra em **React**, com as mesmas funcionalidades e o mesmo visual, para comparar os dois jeitos de resolver.
+
+![Explorador do GitHub exibindo o perfil e os repositórios públicos de Godoy94](docs/screenshot.png)
 
 ## O que o app faz
 
@@ -28,12 +30,12 @@ Como não uso paginação, o app mostra no máximo os 100 repositórios atualiza
 
 | Pasta | Stack |
 | --- | --- |
-| [`angular/`](angular) | Angular 22 (standalone components, signals, `computed`, novo control flow), HttpClient + RxJS (`forkJoin`), Tailwind CSS 4, testes com Vitest e `HttpTestingController` |
-| [`react/`](react) | React 19, Vite, TypeScript, Tailwind CSS 4, `fetch`, testes com Vitest e React Testing Library, lint com oxlint |
+| [`angular/`](angular) | Angular 22.3 (standalone components, signals, `computed`, novo control flow), HttpClient + RxJS (`forkJoin`), Tailwind CSS 4, testes com Vitest e `HttpTestingController` |
+| [`react/`](react) | React 19.3, Vite, TypeScript, Tailwind CSS 4, `fetch`, testes com Vitest e React Testing Library, lint com oxlint |
 
 ## Como rodar
 
-Precisa do [Node.js](https://nodejs.org/) 22 ou 24 (o CI usa o 24).
+Precisa do [Node.js](https://nodejs.org/) 22.22+ (o CI roda no Node 22).
 
 ### Angular
 
@@ -41,6 +43,7 @@ Precisa do [Node.js](https://nodejs.org/) 22 ou 24 (o CI usa o 24).
 cd angular
 npm install
 npm start        # http://localhost:4200
+npm run lint     # roda o lint com oxlint
 npm test         # roda os testes uma vez
 npm run build    # gera dist/angular/browser
 ```
@@ -59,7 +62,7 @@ npm run build    # gera dist/
 ## Estrutura
 
 ```
-github-explorer/
+web-github-explorer/
 ├── angular/src/app/
 │   ├── app.ts / app.html         # busca e estados da tela
 │   ├── components/               # profile-card, repo-list, repo-item
